@@ -59,7 +59,7 @@ from path.to.my.module import MyClass
 
 
 def test_something3(patches):
-    patched = (
+    patched = patches(
         "MyClass.method1",
         "MyClass.method2",
         prefix="path.to.my.module")
@@ -94,7 +94,7 @@ from path.to.my.module import MyClass
 
 
 def test_something4(patches):
-    patched = (
+    patched = patches(
         ("MyClass.property1",               <-- mocked property
          dict(new_callable=PropertyMock)),
         "MyClass.method1",                  <-- mocked method
