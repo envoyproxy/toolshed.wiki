@@ -72,7 +72,7 @@ def test_something3(patches):
 
 ### Providing kwargs to the `patches` contextmanager
 
-Sometimes you need to patch an object with kwargs, for example if you are
+Sometimes you need to patch an object with `kwargs`, for example if you are
 patching an object's `@property` you may wish to call `unittest.mock.patch`
 with `new_callable=PropertyMock`.
 
@@ -100,7 +100,7 @@ def test_something4(patches):
         "MyClass.method1",                  <-- mocked method
         prefix="path.to.my.module")
 
-    with patched as (m_method1, m_method2):
+    with patched as (m_property1, m_method1):
         MyClass().method_that_calls_property1_and_method1()
 
 ```
